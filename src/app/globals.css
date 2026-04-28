@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-primary: #1A2B4C;
+  --color-primary-light: #2A3B5C;
+  --color-primary-dark: #0F1A2E;
+  
+  --color-secondary: #C5A059;
+  --color-secondary-light: #D4AF37;
+  --color-secondary-dark: #A68545;
+  
+  --color-accent: #D4AF37;
+  
+  --color-background: #F8F9FA;
+  --color-foreground: #1A2B4C;
+  
+  --color-muted: #6B7280;
+  --color-muted-foreground: #9CA3AF;
+  
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: "Outfit", var(--font-geist-sans);
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+}
+
+:root {
+  --background: #F8F9FA;
+  --foreground: #1A2B4C;
+  --card: #ffffff;
+  --card-foreground: #1A2B4C;
+  --popover: #ffffff;
+  --popover-foreground: #1A2B4C;
+  --primary: #1A2B4C;
+  --primary-foreground: #ffffff;
+  --secondary: #C5A059;
+  --secondary-foreground: #ffffff;
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  --accent: #C5A059;
+  --accent-foreground: #ffffff;
+  --destructive: #ef4444;
+  --destructive-foreground: #f8fafc;
+  --border: #e2e8f0;
+  --input: #e2e8f0;
+  --ring: #1A2B4C;
+}
+
+.dark {
+  --background: #0F1A2E;
+  --foreground: #F8F9FA;
+  --card: #1A2B4C;
+  --card-foreground: #F8F9FA;
+  --popover: #1A2B4C;
+  --popover-foreground: #F8F9FA;
+  --primary: #C5A059;
+  --primary-foreground: #1A2B4C;
+  --secondary: #1A2B4C;
+  --secondary-foreground: #F8F9FA;
+  --muted: #1e293b;
+  --muted-foreground: #94a3b8;
+  --accent: #C5A059;
+  --accent-foreground: #1A2B4C;
+  --destructive: #7f1d1d;
+  --destructive-foreground: #f8fafc;
+  --border: #1e293b;
+  --input: #1e293b;
+  --ring: #C5A059;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1, h2, h3, h4, h5, h6, .font-display {
+  font-family: var(--font-display);
+}
+
+@layer components {
+  .glass {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.125);
+  }
+  
+  .dark .glass {
+    background: rgba(26, 43, 76, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  
+  .btn-primary {
+    @apply bg-primary text-white px-8 py-4 rounded-2xl font-bold transition-all hover:scale-[1.02] active:scale-[0.98] shadow-lg shadow-primary/20 flex items-center justify-center gap-2;
+  }
+  
+  .btn-secondary {
+    @apply bg-secondary text-white px-8 py-4 rounded-2xl font-bold transition-all hover:bg-secondary/90 hover:scale-[1.02] active:scale-[0.98] shadow-lg shadow-secondary/20 flex items-center justify-center gap-2;
+  }
+  
+  .card-premium {
+    @apply bg-white rounded-3xl border border-slate-100 shadow-[0px_4px_20px_rgba(0,31,63,0.08)] hover:shadow-xl transition-all duration-300;
+  }
+
+  .card-hover {
+    @apply hover:-translate-y-1 hover:shadow-2xl transition-all duration-300;
+  }
+}
